@@ -59,8 +59,8 @@ void Error_Handler(void);
 /* Private defines -----------------------------------------------------------*/
 #define MOTOR_VREF_Pin GPIO_PIN_4
 #define MOTOR_VREF_GPIO_Port GPIOA
-#define MOTOR_PWM_Pin GPIO_PIN_5
-#define MOTOR_PWM_GPIO_Port GPIOA
+#define PWM_LED_Pin GPIO_PIN_6
+#define PWM_LED_GPIO_Port GPIOC
 #define HMI_BTN_5_Pin GPIO_PIN_12
 #define HMI_BTN_5_GPIO_Port GPIOB
 #define ENC_PHASE_A_Pin GPIO_PIN_13
