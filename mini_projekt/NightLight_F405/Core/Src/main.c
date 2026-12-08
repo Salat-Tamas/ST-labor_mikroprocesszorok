@@ -1,6 +1,6 @@
 /* STM32F405VGT6 - Motion activated night-light.
  * Based on the existing F405 CubeIDE motor lab, with an EXTERNAL SSD1306 OLED.
- * CubeMX: I2C1 PB6/PB7, TIM3_CH1 PC6, TIM10 at 10Hz, PC1 PIR, PD8 button.
+ * CubeMX: I2C1 PB6/PB7, TIM3_CH1 PC6, TIM10 at 10Hz, PC2 PIR, PD8 button.
  */
 #include "main.h"
 #include "gpio.h"
@@ -13,7 +13,7 @@
 #include <stdint.h>
 
 #define PIR_GPIO_PORT       GPIOC
-#define PIR_GPIO_PIN        GPIO_PIN_1
+#define PIR_GPIO_PIN        GPIO_PIN_2
 #define MODE_BUTTON_PORT    GPIOD
 #define MODE_BUTTON_PIN     GPIO_PIN_8
 #define OLED_I2C_ADDRESS    (0x3Cu << 1)
