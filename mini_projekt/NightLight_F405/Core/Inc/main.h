@@ -57,10 +57,10 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+#define PIR_IN_Pin GPIO_PIN_1
+#define PIR_IN_GPIO_Port GPIOC
 #define MOTOR_VREF_Pin GPIO_PIN_4
 #define MOTOR_VREF_GPIO_Port GPIOA
-#define MOTOR_PWM_Pin GPIO_PIN_5
-#define MOTOR_PWM_GPIO_Port GPIOA
 #define HMI_BTN_5_Pin GPIO_PIN_12
 #define HMI_BTN_5_GPIO_Port GPIOB
 #define ENC_PHASE_A_Pin GPIO_PIN_13
