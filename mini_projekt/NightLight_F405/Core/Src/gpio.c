@@ -54,8 +54,8 @@ void MX_GPIO_Init(void)
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOD, HMI_LED_4_Pin|HMI_LED_3_Pin|HMI_LED_2_Pin|HMI_LED_1_Pin, GPIO_PIN_RESET);
 
-  /* External PIR data output: PC1, active HIGH, internal pull-down */
-  GPIO_InitStruct.Pin = GPIO_PIN_1;
+  /* External PIR data output: PC2, active HIGH, internal pull-down */
+  GPIO_InitStruct.Pin = GPIO_PIN_2;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = GPIO_PULLDOWN;
   HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
