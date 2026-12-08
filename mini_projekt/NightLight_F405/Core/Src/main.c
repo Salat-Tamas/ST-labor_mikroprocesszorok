@@ -1,6 +1,6 @@
 /* STM32F405VGT6 - Motion activated night-light.
  * Based on the existing F405 CubeIDE motor lab, with an EXTERNAL SSD1306 OLED.
- * CubeMX: I2C1 PB6/PB7, TIM2_CH1 PA5, TIM10 at 10Hz, PC1 PIR, PD8 button.
+ * CubeMX: I2C1 PB6/PB7, TIM3_CH1 PC6, TIM10 at 10Hz, PC1 PIR, PD8 button.
  */
 #include "main.h"
 #include "gpio.h"
@@ -60,13 +60,13 @@ int main(void) {
     SystemClock_Config();
     MX_GPIO_Init();
     MX_I2C1_Init();
-    MX_TIM2_Init();
+    MX_TIM3_Init();
     MX_TIM10_Init();
 
-    /* TIM2 CH1 PWM, ARR=999 so compare 0..1000 means 0..100%. */
-    if (HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_1) != HAL_OK)
+    /* TIM3 CH1 PWM, ARR=999 so compare 0..1000 means 0..100%. */
+    if (HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_1) != HAL_OK)
         Error_Handler();
-    __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, 0u);
+    __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_1, 0u);
     if (HAL_TIM_Base_Start_IT(&htim10) != HAL_OK)
         Error_Handler();
 
@@ -125,7 +125,7 @@ int main(void) {
         if ((uint32_t)(now_ms - last_fade_ms) >= 20u) {
             last_fade_ms = now_ms;
             NightLight_FadeStep(&nl);
-            __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1,
+            __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_1,
                                    (uint32_t)nl.output_percent * 10u);
         }
         update_status_leds(&nl);
