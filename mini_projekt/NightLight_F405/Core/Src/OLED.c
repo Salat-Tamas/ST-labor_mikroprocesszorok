@@ -5,12 +5,12 @@
 
 // Send a byte to the command register
 void OLED_WriteCommand(uint8_t byte) {
-    HAL_I2C_Mem_Write(&OLED_I2C_PORT, OLED_I2C_ADDR, 0x00, 1, &byte, 1, HAL_MAX_DELAY);
+    HAL_I2C_Mem_Write(&OLED_I2C_PORT, OLED_I2C_ADDR, 0x00, 1, &byte, 1, 100u);
 }
 
 // Send data
 void OLED_WriteData(uint8_t* buffer, size_t buff_size) {
-    HAL_I2C_Mem_Write(&OLED_I2C_PORT, OLED_I2C_ADDR, 0x40, 1, buffer, buff_size, HAL_MAX_DELAY);
+    HAL_I2C_Mem_Write(&OLED_I2C_PORT, OLED_I2C_ADDR, 0x40, 1, buffer, buff_size, 100u);
 }
 
 // Screenbuffer
