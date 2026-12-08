@@ -1,0 +1,38 @@
+#include "nightlight.h"
+#include <assert.h>
+#include <stdio.h>
+int main(void) {
+    NightLight n;
+    NightLight_Init(&n, 0u);
+    assert(n.mode == NIGHTLIGHT_AUTO);
+    NightLight_OnSample(&n, 500u, 60u);
+    assert(n.sensor_ok && n.is_dark);
+    NightLight_Tick(&n, 1u, true);
+    NightLight_Tick(&n, 2u, true);
+    NightLight_ComputeTarget(&n, 2u);
+    assert(n.target_percent == 0u);
+    NightLight_Tick(&n, 600u, true);
+    NightLight_ComputeTarget(&n, 600u);
+    assert(n.target_percent > 0u);
+    assert(n.event_count == 1u);
+    NightLight_FadeStep(&n);
+    assert(n.output_percent == 2u);
+    NightLight_Tick(&n, 601u, false);
+    NightLight_ComputeTarget(&n, 601u);
+    assert(n.target_percent > 0u);
+    NightLight_Tick(&n, 802u, false);
+    NightLight_ComputeTarget(&n, 802u);
+    assert(n.target_percent == 0u);
+    NightLight_NextMode(&n);
+    NightLight_ComputeTarget(&n, 802u);
+    assert(n.mode == NIGHTLIGHT_MANUAL && n.target_percent == 70u);
+    NightLight_NextMode(&n);
+    NightLight_ComputeTarget(&n, 802u);
+    assert(n.mode == NIGHTLIGHT_OFF && n.target_percent == 0u);
+    NightLight_OnSensorError(&n);
+    NightLight_NextMode(&n);
+    NightLight_ComputeTarget(&n, 803u);
+    assert(n.target_percent == 0u);
+    puts("PASS: nightlight state machine");
+    return 0;
+}
