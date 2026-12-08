@@ -27,7 +27,7 @@ The MCU project is derived from the original `labor_12` F405 motor project, usin
 | SSD1306 OLED GND | GND | Common ground |
 | SSD1306 OLED SCL | PB6 | I2C1 SCL |
 | SSD1306 OLED SDA | PB7 | I2C1 SDA |
-| PIR OUT | PC1 | Logic HIGH must be compatible with 3.3V MCU |
+| PIR OUT | PC2 | Logic HIGH must be compatible with 3.3V MCU |
 | PIR GND | GND | Common ground |
 | PIR VCC | PIR-rated supply | HC-SR501 commonly uses ~5V; check **your** sensor |
 | PWM LED + | PC6 through 330 ohm series resistor | TIM3 CH1 |
@@ -35,7 +35,7 @@ The MCU project is derived from the original `labor_12` F405 motor project, usin
 
 Panel-integrated: TSL2561 light sensor on I2C1 at address 0x39; HMI button PD8; four LEDs on PD7/PD6/PD5/PD4.
 
-**The repository confirms the MCU pin mappings but not the physical header positions of the user's exact F405 panel. Check which board header exposes PB6, PB7, PC1 and PC6 before connecting.** Make sure there is a 3.3V I2C pull-up on SCL/SDA. Do not feed 5V signal levels to the I2C pins. If the PIR is a 5V-logic module, level-shift the signal.
+**The repository confirms the MCU pin mappings but not the physical header positions of the user's exact F405 panel. Check which board header exposes PB6, PB7, PC2 and PC6 before connecting.** Make sure there is a 3.3V I2C pull-up on SCL/SDA. Do not feed 5V signal levels to the I2C pins. If the PIR is a 5V-logic module, level-shift the signal.
 
 ## 3. Operating modes
 
@@ -53,7 +53,7 @@ F405 panel's existing clock: HSE 8 MHz, PLL SYSCLK 168 MHz, APB1 42 MHz (TIM3 ti
 - **TIM3 CH1 PWM** on PC6: PSC=83, ARR=999 → **1,000 Hz**.
 - **TIM10 periodic interrupt**: PSC=16799, ARR=999 → **10 Hz** (100 ms).
 - **I2C1**: PB6 SCL / PB7 SDA, 100 kHz.
-- **PC1 GPIO input**: Pull-down, digital PIR output.
+- **PC2 GPIO input**: Pull-down, digital PIR output.
 - **PD8 GPIO input**: Pull-down, user pushbutton.
 - **PD4…PD7 GPIO output**: Status LEDs.
 
@@ -64,7 +64,7 @@ PC6 is the exposed external PWM LED output (TIM3_CH1). Confirm the PC6 header po
 1. With PIR disconnected: flash firmware and press PD8 once. MANUAL mode should light the PWM LED at approximately 70%, then the next press turns it OFF. This tests the STM32, GPIO, TIM3 and LED wiring without sensor prerequisites.
 2. Connect external OLED to PB6/PB7, 3.3V/GND; its text display should update.
 3. Cover and uncover the board's light sensor; the OLED's raw CH0 light reading should change. Threshold in `Core/Inc/nightlight.h` defaults to **2,000 raw counts**, which may need tuning for ambient conditions.
-4. Connect the PIR to the rated supply, PC1 and shared GND. Wait ~60 seconds for software PIR warmup, enter AUTO and cover the light sensor.
+4. Connect the PIR to the rated supply, PC2 and shared GND. Wait ~60 seconds for software PIR warmup, enter AUTO and cover the light sensor.
 5. Move in front of PIR: PWM LED fades in, stays on while PIR is HIGH, then holds for 20 seconds after PIR returns LOW before fading out.
 6. If needed, use the debugger to inspect `nl.mode`, `nl.is_dark`, `nl.pir_active`, `nl.target_percent`, `nl.output_percent` and `tick100ms` at a breakpoint in main.c.
 
