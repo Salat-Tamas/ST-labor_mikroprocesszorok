@@ -50,7 +50,10 @@ SPI_HandleTypeDef hspi1;
 UART_HandleTypeDef huart3;
 
 /* USER CODE BEGIN PV */
-
+volatile HAL_StatusTypeDef uart_status = HAL_BUSY;
+volatile uint32_t tick_before = 0;
+volatile uint32_t tick_after = 0;
+volatile uint32_t loop_counter = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -102,21 +105,18 @@ int main(void)
   MX_USART3_UART_Init();
   /* USER CODE BEGIN 2 */
 
-  
   App_Init();
-  /* USER CODE END 2 */
 
+  /* USER CODE END 2 */
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	  App_Loop();
-    /* USER CODE END WHILE */
+      App_Loop();
 
-    /* USER CODE BEGIN 3 */
+      /* USER CODE END WHILE */
+      /* USER CODE BEGIN 3 */
   }
-  
-
   /* USER CODE END 3 */
 }
 
